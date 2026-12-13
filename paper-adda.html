@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PaperAdda – Previous Year Question Papers</title>
+<meta name="claude:search" content="A searchable library of previous year question papers for exams like CBSE, SSC, JEE, NEET and UPSC. Type a query such as 'CBSE class 10 maths 2023' or filter by exam, year and subject. Clean mobile-friendly card layout, similar to an exam paper directory.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f7f8fc;--card:#fff;--tx:#1c2033;--mu:#667;--ac:#4f46e5;--bd:#e3e6f0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141f;--card:#1c1f2e;--tx:#eceefa;--mu:#9aa0bd;--ac:#8b85ff;--bd:#2c3048}}
+:root[data-theme="dark"]{--bg:#12141f;--card:#1c1f2e;--tx:#eceefa;--mu:#9aa0bd;--ac:#8b85ff;--bd:#2c3048}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.4}
+.w{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:1.6rem;margin:8px 0 2px}
+.sub{color:var(--mu);margin:0 0 14px}
+input,select{width:100%;padding:12px 14px;font-size:1rem;border:1px solid var(--bd);border-radius:10px;background:var(--card);color:var(--tx)}
+#q{font-size:1.05rem;border:2px solid var(--ac)}
+.f{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px}
+.chip{flex:none;padding:6px 12px;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;font-size:.85rem;cursor:pointer}
+#n{color:var(--mu);font-size:.9rem;margin:8px 0}
+.c{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.c b{display:block}.c small{color:var(--mu)}
+.b{flex:none;background:var(--ac);color:#fff;text-decoration:none;padding:8px 12px;border-radius:8px;font-size:.9rem}
+.e{text-align:center;color:var(--mu);padding:30px 0}
+.note{font-size:.8rem;color:var(--mu);border-top:1px solid var(--bd);margin-top:20px;padding-top:12px}
+</style>
+</head>
+<body>
+<div class="w">
+<h1>📚 PaperAdda</h1>
+<p class="sub">Har exam ke previous year question papers, ek jagah.</p>
+<input id="q" type="search" placeholder="Search: CBSE class 10 maths 2023" autocomplete="off">
+<div class="f"><select id="fe"></select><select id="fy"></select><select id="fs"></select></div>
+<div class="chips" id="ch"></div>
+<div id="n"></div>
+<div id="l"></div>
+<p class="note">Demo data: download button abhi official website kholta hai. Apne asli PDF links <code>EXAMS</code> list ke baad <code>papers</code> mein daal do. Sirf official ya permission wale papers hi daalo.</p>
+</div>
+<script>
+const EXAMS=[
+{n:"CBSE Class 10",u:"https://www.cbse.gov.in",s:["Maths","Science","English","Social Science","Hindi"],y:[2019,2020,2022,2023,2024]},
+{n:"CBSE Class 12",u:"https://www.cbse.gov.in",s:["Physics","Chemistry","Maths","Biology","English"],y:[2019,2020,2022,2023,2024]},
+{n:"SSC CGL",u:"https://ssc.gov.in",s:["Tier 1","Tier 2"],y:[2021,2022,2023]},
+{n:"JEE Main",u:"https://jeemain.nta.nic.in",s:["Paper 1"],y:[2021,2022,2023,2024]},
+{n:"NEET UG",u:"https://neet.nta.nic.in",s:["Full Paper"],y:[2021,2022,2023,2024]},
+{n:"UPSC Prelims",u:"https://upsc.gov.in",s:["GS Paper 1","CSAT"],y:[2020,2021,2022,2023]}
+];
+const papers=[];
+EXAMS.forEach(e=>e.s.forEach(s=>e.y.forEach(y=>papers.push({e:e.n,s,y,u:e.u}))));
+const $=id=>document.getElementById(id);
+const opt=(el,all,arr)=>{el.innerHTML='<option value="">'+all+'</option>'+arr.map(v=>'<option>'+v+'</option>').join('')};
+opt($('fe'),'Saare exams',EXAMS.map(e=>e.n));
+opt($('fy'),'Saal',[...new Set(papers.map(p=>p.y))].sort((a,b)=>b-a));
+opt($('fs'),'Subject',[...new Set(papers.map(p=>p.s))].sort());
+$('ch').innerHTML=['CBSE Class 10 Maths','SSC CGL 2023','NEET 2024','JEE Main','UPSC CSAT'].map(t=>'<button class="chip">'+t+'</button>').join('');
+$('ch').onclick=ev=>{if(ev.target.classList.contains('chip')){$('q').value=ev.target.textContent;render()}};
+function render(){
+const t=$('q').value.toLowerCase().split(/\s+/).filter(Boolean);
+const fe=$('fe').value,fy=$('fy').value,fs=$('fs').value;
+const r=papers.filter(p=>{
+if(fe&&p.e!==fe)return false;if(fy&&String(p.y)!==fy)return false;if(fs&&p.s!==fs)return false;
+const h=(p.e+' '+p.s+' '+p.y).toLowerCase();
+return t.every(w=>h.includes(w))}).sort((a,b)=>b.y-a.y);
+$('n').textContent=r.length+' papers mile';
+$('l').innerHTML=r.length?r.slice(0,60).map(p=>'<div class="c"><div><b>'+p.e+' – '+p.s+'</b><small>'+p.y+' question paper</small></div><a class="b" href="'+p.u+'" target="_blank" rel="noopener">Download</a></div>').join(''):'<div class="e">Koi paper nahi mila. Kuch aur search karo.</div>';
+}
+['q','fe','fy','fs'].forEach(i=>$(i).addEventListener('input',render));
+render();
+</script>
+</body>
+</html>
